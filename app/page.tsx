@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SiteNav from "./components/SiteNav";
 
 const stack = [
   {
@@ -163,32 +164,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 export default function Home() {
   return (
     <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 32px" }}>
-      <nav
-        className="nav"
-        style={{
-          border: "none",
-          padding: "var(--space-6) 0",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <span className="nav-brand" style={{ textTransform: "uppercase" }}>Kosiso Ngene</span>
-        <div style={{ display: "flex", alignItems: "center", gap: "var(--space-6)" }}>
-          <a href="#work" style={{ fontSize: 14, color: "var(--color-neutral-200)" }}>
-            Work
-          </a>
-          <a href="#experience" style={{ fontSize: 14, color: "var(--color-neutral-200)" }}>
-            Experience
-          </a>
-          <a href="#stack" style={{ fontSize: 14, color: "var(--color-neutral-200)" }}>
-            Stack
-          </a>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn-primary" style={{ padding: "8px 18px" }}>
-            Get in touch
-          </a>
-        </div>
-      </nav>
+      <SiteNav contactEmail={CONTACT_EMAIL} />
 
       <section style={{ padding: "96px 0 80px", maxWidth: 760 }}>
         <span className="tag tag-outline" style={{ marginBottom: "var(--space-4)", display: "inline-block" }}>
@@ -273,20 +249,9 @@ export default function Home() {
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
           {experience.map((item) => (
-            <div
-              key={item.org}
-              style={{
-                display: "grid",
-                gridTemplateColumns: "200px 1fr",
-                gap: "var(--space-6)",
-                padding: "var(--space-4) 0",
-                borderBottom: "1px solid var(--color-neutral-800)",
-              }}
-            >
-              <p style={{ margin: 0, color: "var(--color-neutral-300)", fontSize: 14 }}>{item.org}</p>
-              <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "var(--color-neutral-100)" }}>
-                {item.body}
-              </p>
+            <div key={item.org} className="experience-row">
+              <p className="experience-org">{item.org}</p>
+              <p className="experience-body">{item.body}</p>
             </div>
           ))}
         </div>
